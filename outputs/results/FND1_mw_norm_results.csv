@@ -1,0 +1,4 @@
+"cut","n_value_or_deficit","n_institution_first","rank_sum_value_or_deficit","U_value_or_deficit","U_institution_first","P_superiority","p_value"
+"no_cut","42","27","1614","711","423","0.627","0.07767"
+"top5_removed","41","27","1546","685","422","0.6188","0.1006"
+"top10_removed","37","26","1283","580","382","0.6029","0.1691"

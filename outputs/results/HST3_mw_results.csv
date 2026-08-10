@@ -1,0 +1,7 @@
+"cut","outcome","n_single_arc","n_anthology","rank_sum_single_arc","U_single_arc","U_anthology","P_superiority","p_value"
+"no_cut","pct_likes_year","222","20","27084","2331","2109","0.525","0.7125"
+"top5_removed","pct_likes_year","211","20","24477","2111","2109","0.5002","0.9986"
+"top10_removed","pct_likes_year","199","18","21776","1876","1706","0.5237","0.7405"
+"no_cut","likes","222","20","27272","2519","1921","0.5673","0.3195"
+"top5_removed","likes","211","20","24686","2320","1900","0.5498","0.4633"
+"top10_removed","likes","199","18","21992","2092","1490","0.584","0.2388"

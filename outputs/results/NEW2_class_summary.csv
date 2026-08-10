@@ -1,0 +1,6 @@
+"classification","n","median_likes","IQR_likes","median_norm","IQR_norm"
+"active_completed",393,303,531,0.5,0.732
+"active_future",76,275,594,0.485,0.813
+"active_ongoing",415,271,540,0.384,0.789
+"other_opener",318,262,398,0.446,0.692
+"passive",15,146,304,0.27,0.447

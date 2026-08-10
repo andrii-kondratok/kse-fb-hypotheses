@@ -1,0 +1,7 @@
+"cut","outcome","chi_sq.Kruskal-Wallis chi-squared","df.df","p_value"
+"no_cut","pct_likes_year","4.602","4","0.3307"
+"top5_removed","pct_likes_year","4.651","4","0.325"
+"top10_removed","pct_likes_year","6.949","4","0.1386"
+"no_cut","likes","4.989","4","0.2884"
+"top5_removed","likes","4.503","4","0.3422"
+"top10_removed","likes","6.628","4","0.1569"

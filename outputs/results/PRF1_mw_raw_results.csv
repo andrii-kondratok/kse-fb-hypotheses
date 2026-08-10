@@ -1,0 +1,4 @@
+"cut","n_evidence","n_bare","rank_sum_evidence","U_evidence","U_bare","P_superiority","p_value"
+"no_cut","33","13","788","226","202","0.528","0.779"
+"top5_removed","32","13","742","214","202","0.5132","0.9004"
+"top10_removed","31","12","698","202","170","0.5444","0.6648"

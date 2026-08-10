@@ -1,0 +1,7 @@
+"cut","outcome","n_stake_first","n_name_first","rank_sum_stake_first","U_stake_first","U_name_first","P_superiority","p_value"
+"no_cut","pct_likes_year","178","30","18710","2780","2560","0.5205","0.7208"
+"top5_removed","pct_likes_year","172","27","17490","2612","2032","0.5623","0.2989"
+"top10_removed","pct_likes_year","160","27","15168","2288","2032","0.5295","0.6254"
+"no_cut","likes","178","30","19282","3350","1990","0.6274","0.02576"
+"top5_removed","likes","172","27","17910","3032","1612","0.653","0.01071"
+"top10_removed","likes","160","27","15588","2708","1612","0.627","0.03516"

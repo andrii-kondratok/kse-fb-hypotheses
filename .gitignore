@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Secrets — never commit
+.env
+.env.*
+cookies.json
+cookies.txt
+*cookies*.json
+*cookies*.txt
+*.state.json
+fb_state.json
+
+# OS
+.DS_Store
+Thumbs.db

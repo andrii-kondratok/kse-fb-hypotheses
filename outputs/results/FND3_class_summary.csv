@@ -1,0 +1,4 @@
+"classification","n","median_likes","IQR_likes","median_norm","IQR_norm"
+"other",60,228,208,0.92,0.948
+"concrete_focus",19,184,188,0.755,0.698
+"category_focus",52,162,217,0.586,0.943

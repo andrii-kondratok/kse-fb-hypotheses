@@ -1,0 +1,4 @@
+"cut","n_concrete_focus","n_category_focus","rank_sum_concrete","U_concrete_focus","U_category_focus","P_superiority","p_value"
+"no_cut","19","52","707","517","471","0.5233","0.7701"
+"top5_removed","19","51","706","516","453","0.5325","0.6822"
+"top10_removed","18","48","639","468","396","0.5417","0.6093"

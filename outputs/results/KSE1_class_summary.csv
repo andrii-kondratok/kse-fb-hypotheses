@@ -1,0 +1,4 @@
+"classification","n","median_likes","IQR_likes","median_norm","IQR_norm"
+"credential_first",133,208,238,0.84,0.975
+"other",300,168,192,0.673,0.707
+"societal_response",131,143,179,0.518,0.857

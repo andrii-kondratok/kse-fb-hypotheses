@@ -1,0 +1,5 @@
+"classification","n","median_likes","IQR_likes","median_norm","IQR_norm"
+"deficit_first",18,266,296,1.13,1.165
+"value_first",24,260,204,1.165,1.067
+"institution_first",27,197,180,0.755,0.62
+"other",62,180,195,0.765,0.88

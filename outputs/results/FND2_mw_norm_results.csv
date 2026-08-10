@@ -1,0 +1,4 @@
+"cut","n_why_first","n_logistics_or_recap_first","rank_sum_why_first","U_why_first","U_logistics_or_recap_first","P_superiority","p_value"
+"no_cut","11","63","366","300","393","0.4329","0.4846"
+"top5_removed","11","62","365","299","383","0.4384","0.5222"
+"top10_removed","10","58","292","237","343","0.4086","0.3633"

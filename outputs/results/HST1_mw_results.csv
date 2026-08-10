@@ -1,0 +1,7 @@
+"cut","outcome","n_event_or_scene","n_bio_or_intro","rank_sum_event_or_scene","U_event_or_scene","U_bio_or_intro","P_superiority","p_value"
+"no_cut","pct_likes_year","133","70","14664","5754","3556","0.618","0.005781"
+"top5_removed","pct_likes_year","122","68","12494","4992","3304","0.6017","0.02035"
+"top10_removed","pct_likes_year","109","67","10110","4114","3188","0.5634","0.1588"
+"no_cut","likes","133","70","15224","6312","2998","0.678","3.112e-05"
+"top5_removed","likes","122","68","12936","5432","2864","0.6548","0.0004101"
+"top10_removed","likes","109","67","10572","4576","2726","0.6267","0.00485"

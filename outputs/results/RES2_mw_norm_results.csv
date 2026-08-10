@@ -1,0 +1,4 @@
+"cut","n_comparative","n_numbers_no_decision","rank_sum_comparative","U_comparative","U_numbers_no_decision","P_superiority","p_value"
+"no_cut","13","106","742","651","727","0.4724","0.7494"
+"top5_removed","13","103","742","651","688","0.4862","0.8748"
+"top10_removed","11","98","535","469","609","0.4351","0.4845"

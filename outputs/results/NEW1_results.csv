@@ -1,0 +1,7 @@
+cut,outcome,n_consequence,n_bare_fact,rank_sum_consequence,U_consequence,U_bare_fact,P_superiority,p_value
+no cut,pct_likes_year,392,869,265196,188168,152480,0.5524,0.0029
+top 5% removed,pct_likes_year,378,819,247957,176326,133256,0.5696,1e-4
+top 10% removed,pct_likes_year,351,785,216371,154595,120940,0.5611,0.001
+no cut,likes,392,869,265748,188720,151928,0.554,0.0021
+top 5% removed,likes,378,819,247779,176148,133434,0.569,1e-4
+top 10% removed,likes,351,785,215693,153917,121618,0.5586,0.0016

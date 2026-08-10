@@ -1,0 +1,4 @@
+"cut","chi_sq.Kruskal-Wallis chi-squared","df.df","p_value"
+"no_cut","0.823","1","0.3643"
+"top5_removed","1.003","1","0.3165"
+"top10_removed","1.041","1","0.3076"

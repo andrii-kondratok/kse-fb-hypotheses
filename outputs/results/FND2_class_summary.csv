@@ -1,0 +1,4 @@
+"classification","n","median_likes","IQR_likes","median_norm","IQR_norm"
+"other",57,216,212,0.785,0.9
+"logistics_or_recap_first",63,197,196,0.835,0.843
+"why_first",11,184,278,0.663,0.869

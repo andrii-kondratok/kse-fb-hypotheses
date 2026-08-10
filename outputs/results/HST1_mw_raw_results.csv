@@ -1,0 +1,4 @@
+"cut","n_event_or_scene","n_bio_or_intro","rank_sum_event","U_event_or_scene","U_bio_or_intro","P_superiority","p_value"
+"no_cut","133","70","15224","6312","2998","0.678","3.112e-05"
+"top5_removed","125","70","13628","5752","2998","0.6574","0.00027"
+"top10_removed","116","67","11812","5026","2746","0.6466","0.0009687"

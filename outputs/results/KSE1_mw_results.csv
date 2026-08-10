@@ -1,0 +1,4 @@
+"cut","n_societal_response","n_credential_first","rank_sum_societal","U_societal_response","U_credential_first","P_superiority","p_value"
+"no_cut","131","133","15656","7010","10413","0.4023","0.006101"
+"top5_removed","128","126","14870","6614","9514","0.4101","0.01329"
+"top10_removed","122","119","13392","5889","8629","0.4056","0.01137"

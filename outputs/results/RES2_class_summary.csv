@@ -1,0 +1,5 @@
+"classification","n","median_likes","IQR_likes","median_norm","IQR_norm"
+"other",11,223,435,0.659,1.418
+"numbers_no_decision",106,176,248,0.539,0.817
+"comparative_with_decision",13,168,264,0.533,0.718
+"no_numbers",49,155,155,0.418,0.67

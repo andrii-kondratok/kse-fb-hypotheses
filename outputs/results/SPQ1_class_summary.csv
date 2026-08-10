@@ -1,0 +1,4 @@
+"classification","n","median_likes","IQR_likes","median_norm","IQR_norm"
+"single_thesis",292,348,609,0.417,0.744
+"format_or_participant_first",60,182,279,0.435,0.593
+"diplomatic_or_vague",5,169,30,0.252,0.21

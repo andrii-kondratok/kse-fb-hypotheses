@@ -1,0 +1,4 @@
+"cut","n_consequence","n_bare_fact","rank_sum_consequence","U_consequence","U_bare_fact","P_superiority","p_value"
+"no_cut","392","869","264624","187596","153052","0.5507","0.003907"
+"top5_removed","378","823","247287","175656","135438","0.5646","0.0003155"
+"top10_removed","352","785","216886","154758","121562","0.5601","0.001186"

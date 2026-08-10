@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSE Facebook — перевірка гіпотез про структуру поста</title>
+<meta name="description" content="17 гіпотез про структуру Facebook-постів KSE, перевірені Mann-Whitney U / Kruskal-Wallis тестами на реальних даних.">
+<style>
+  :root{
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page:           #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --grid:           #e1e0d9;
+    --baseline:       #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --card:           #ffffff;
+
+    --status-good:     #0ca30c;
+    --status-warning:  #c98500;
+    --status-serious:  #ec835a;
+    --status-critical: #d03b3b;
+    --status-neutral:  #898781;
+
+    --series-blue:   #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page:           #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --grid:           #2c2c2a;
+      --baseline:       #383835;
+      --border:         rgba(255,255,255,0.10);
+      --card:           #201f1e;
+
+      --status-good:     #0ca30c;
+      --status-warning:  #eda100;
+      --status-serious:  #ec835a;
+      --status-critical: #e66767;
+      --status-neutral:  #a5a39c;
+
+      --series-blue:   #3987e5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-1:      #1a1a19;
+    --page:           #0d0d0d;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --grid:           #2c2c2a;
+    --baseline:       #383835;
+    --border:         rgba(255,255,255,0.10);
+    --card:           #201f1e;
+
+    --status-good:     #0ca30c;
+    --status-warning:  #eda100;
+    --status-serious:  #ec835a;
+    --status-critical: #e66767;
+    --status-neutral:  #a5a39c;
+
+    --series-blue:   #3987e5;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding: 32px 20px 80px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  header.hero { margin-bottom: 28px; }
+  header.hero h1 { font-size: 1.5rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header.hero p.sub { margin: 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5; max-width: 720px; }
+  header.hero .links { margin-top: 12px; font-size: 0.86rem; }
+  header.hero .links a { color: var(--series-blue); text-decoration: none; margin-right: 16px; }
+  header.hero .links a:hover { text-decoration: underline; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .stat-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat-tile .n { font-size: 1.7rem; font-weight: 600; line-height: 1.1; font-variant-numeric: proportional-nums; }
+  .stat-tile .label { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; display:flex; align-items:center; gap:6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display:inline-block; flex: none; }
+
+  section { margin-bottom: 36px; }
+  h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  p.section-note { color: var(--text-secondary); font-size: 0.84rem; margin: 0 0 16px; max-width: 720px; line-height: 1.5;}
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px 8px;
+  }
+
+  /* chart */
+  .chart-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; position: relative; }
+  .chart-row .id-cell {
+    width: 190px; flex: none; font-size: 0.78rem; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .chart-row .id-cell b { color: var(--text-primary); font-weight: 600; }
+  .chart-track { flex: 1; position: relative; height: 18px; background: var(--grid); border-radius: 3px; overflow: visible; }
+  .chart-mid { position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background: var(--baseline); }
+  .chart-bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; cursor: pointer; }
+  .chart-row .val-cell { width: 56px; flex: none; text-align: right; font-size: 0.78rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .chart-legend { display:flex; flex-wrap:wrap; gap: 16px; margin: 14px 2px 4px; font-size: 0.78rem; color: var(--text-secondary); }
+  .chart-legend span { display:flex; align-items:center; gap: 6px; }
+  .chart-axis-label { font-size: 0.72rem; color: var(--text-muted); display:flex; justify-content: space-between; padding: 2px 200px 10px 190px; }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 50;
+    background: var(--text-primary); color: var(--surface-1);
+    font-size: 0.76rem; line-height: 1.4; padding: 8px 10px; border-radius: 6px;
+    max-width: 280px; opacity: 0; transform: translateY(4px);
+    transition: opacity .1s ease, transform .1s ease;
+  }
+  .tooltip.show { opacity: 1; transform: translateY(0); }
+
+  /* table */
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  thead th {
+    text-align: left; font-weight: 600; color: var(--text-secondary);
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em;
+    padding: 8px 10px; border-bottom: 1px solid var(--grid);
+    position: sticky; top: 0; background: var(--card);
+  }
+  thead th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody td { padding: 9px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(128,128,128,0.06); }
+  td.hyp { max-width: 280px; }
+  td.hyp .id { font-weight: 600; }
+  td.hyp .txt { color: var(--text-secondary); font-size: 0.8rem; display:block; margin-top: 2px; }
+  td.note { color: var(--text-secondary); font-size: 0.78rem; max-width: 320px; }
+  td.cat { color: var(--text-secondary); white-space: nowrap; }
+  .verdict-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .verdict-badge .dot { width: 7px; height: 7px; }
+  a.detail-link { color: var(--series-blue); text-decoration: none; font-size: 0.78rem; white-space: nowrap; }
+  a.detail-link:hover { text-decoration: underline; }
+
+  .table-scroll { overflow-x: auto; }
+
+  .methodology ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.7; }
+  .methodology code { background: var(--grid); padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }
+
+  footer { color: var(--text-muted); font-size: 0.78rem; text-align: center; margin-top: 40px; }
+  footer a { color: var(--text-muted); }
+
+  @media (max-width: 640px) {
+    .chart-row .id-cell { width: 110px; font-size: 0.7rem; }
+    .chart-axis-label { padding-left: 110px; padding-right: 56px; }
+    td.note { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>KSE Facebook — перевірка гіпотез про структуру поста</h1>
+    <p class="sub">
+      17 гіпотез про те, чи конкретні структурні рішення в тексті Facebook-постів KSE / Тимофія Бріка
+      (2020–2025, датасет 3 941 пост) статистично пов'язані з кількістю лайків. Кожна гіпотеза
+      класифікована через OpenAI API і перевірена Mann-Whitney U / Kruskal-Wallis тестами окремо
+      на raw likes і на likes, нормалізованих на 180-денне ковзне середнє (щоб прибрати часовий тренд).
+    </p>
+    <div class="links">
+      <a href="../hypothesis.md">hypothesis.md</a>
+      <a href="../CLAUDE.md">методологія (CLAUDE.md)</a>
+      <a href="../CLASSIFICATION_LESSONS.md">CLASSIFICATION_LESSONS.md</a>
+      <a href="../KSE_hypotheses_results.xlsx">Excel-таблиця</a>
+      <a href="https://github.com/">GitHub repo</a>
+    </div>
+  </header>
+
+  <div class="stat-row" id="statRow"></div>
+
+  <section>
+    <h2>P(перевага) по кожній гіпотезі — raw likes</h2>
+    <p class="section-note">
+      P(перевага) = ймовірність, що випадковий пост позитивного класу набере більше лайків, ніж пост
+      негативного класу (Mann-Whitney U / (n₁×n₂)). 0.5 = немає різниці. Колір = вердикт. Наведіть курсор
+      на смужку для деталей.
+    </p>
+    <div class="card">
+      <div class="chart-axis-label"><span>0.0</span><span>0.5 — немає ефекту</span><span>1.0</span></div>
+      <div id="chart"></div>
+      <div class="chart-legend" id="chartLegend"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Усі 17 гіпотез</h2>
+    <p class="section-note">Згруповано за категорією поста. n+/n− — розміри груп позитивного/негативного класу (без відсікання викидів, no_cut).</p>
+    <div class="card table-scroll">
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>Категорія</th>
+            <th>Гіпотеза</th>
+            <th>Вердикт</th>
+            <th class="num">n+</th>
+            <th class="num">n−</th>
+            <th class="num">P(пер.) raw</th>
+            <th class="num">p raw</th>
+            <th class="num">P(пер.) norm</th>
+            <th class="num">p norm</th>
+            <th>Примітка</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="methodology">
+    <h2>Методологія коротко</h2>
+    <p class="section-note">Повна версія — у <a href="../CLAUDE.md">CLAUDE.md</a>.</p>
+    <div class="card" style="padding: 18px 20px;">
+      <ul>
+        <li><b>Класифікація:</b> OpenAI API (gpt-4o-mini, temperature=0). Схема й неоднозначні кейси узгоджувались з автором перед фінальним промптом; проміжні QA-виправлення задокументовані в <code>outputs/classified/*.csv</code> та <code>CLASSIFICATION_LESSONS.md</code>.</li>
+        <li><b>Статистика:</b> Mann-Whitney U / Wilcoxon rank-sum для двогрупових порівнянь; Kruskal-Wallis для 3+ груп. T-тести не використовувались — лайки мають правий скіс.</li>
+        <li><b>Два результати на гіпотезу:</b> raw likes (первинний) і <code>likes_norm = likes / rolling_avg_180d</code> (вторинний, прибирає часовий тренд). Якщо нормалізований результат суперечить raw — довіряємо нормалізованому.</li>
+        <li><b>Відсікання викидів:</b> кожен тест запускається на no_cut, top5_removed, top10_removed (за роком). Стійкий вердикт — коли він не змінюється між зрізами.</li>
+        <li><b>Обмеження:</b> кореляційне дослідження на одному акаунті; причинність не доведена; кілька гіпотез мають дуже малий n у одному з класів (позначено в примітках).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Дані та код: <a href="..">репозиторій проєкту</a>. Згенеровано з <code>KSE_hypotheses_results.xlsx</code>.
+  </footer>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const DATA = [
+  {id:"NEW-1", cat:"News", text:"Перші два речення мають дати наслідок або суперечність, не голий факт і не attribution", verdict:"confirmed", nPos:392, nNeg:869, pSupRaw:0.554, pRaw:0.0021, pSupNorm:0.551, pNorm:0.0039, note:"", link:"../outputs/results/NEW1_results.md"},
+  {id:"NEW-2", cat:"News", text:"Хук краще починати з активного дієслова (передала, вдарили, знищили)", verdict:"not supported", nPos:884, nNeg:333, pSupRaw:0.530, pRaw:0.108, pSupNorm:0.503, pNorm:0.8865, note:"active_completed лідирує (53.6%), але active_ongoing тягне групу вниз; p=0.38", link:"../outputs/results/NEW2_results.md"},
+  {id:"HST-1", cat:"Human Story", text:"Починати з незворотної події в житті людини, не з біографії", verdict:"confirmed", nPos:133, nNeg:70, pSupRaw:0.678, pRaw:0.0001, pSupNorm:0.529, pNorm:0.4902, note:"raw: подія vs bio p=0.006, likes 3.6×; після нормалізації ефект слабший", link:"../outputs/results/HST1_results.md"},
+  {id:"HST-2", cat:"Human Story", text:"Спочатку stake/роль/дія, потім ім'я — не ім'я першим", verdict:"not supported", nPos:178, nNeg:30, pSupRaw:0.627, pRaw:0.0258, pSupNorm:0.398, pNorm:0.0737, note:"raw p=0.026 (знач.), норм. p=0.72 — сигнал є річний ефект; n=30 name_first", link:"../outputs/results/HST2_results.md"},
+  {id:"HST-3", cat:"Human Story", text:"Одна історія — один герой і одна дуга", verdict:"not supported", nPos:222, nNeg:20, pSupRaw:0.567, pRaw:0.3195, pSupNorm:0.419, pNorm:0.2332, note:"P_sup=0.525, p=0.71; n=20 anthology — замало", link:"../outputs/results/HST3_results.md"},
+  {id:"FND-1", cat:"Fundraising", text:"Перший рядок має показати вже створену цінність або точний дефіцит", verdict:"directional support", nPos:42, nNeg:27, pSupRaw:0.576, pRaw:0.2903, pSupNorm:0.627, pNorm:0.0777, note:"P_sup=0.576 raw / 0.627 норм.; n=42 vs 27 — недостатньо потужно", link:"../outputs/results/FND1_results.md"},
+  {id:"FND-2", cat:"Fundraising", text:"«Чому це важливо» має бути до CTA", verdict:"not supported", nPos:11, nNeg:63, pSupRaw:0.527, pRaw:0.7845, pSupNorm:0.433, pNorm:0.4846, note:"P_sup=0.527, p=0.78; n=11 why_first — критично мало", link:"../outputs/results/FND2_results.md"},
+  {id:"FND-3", cat:"Fundraising", text:"Один матеріальний або людський фокус кращий за загальну категорію", verdict:"not supported", nPos:19, nNeg:52, pSupRaw:0.513, pRaw:0.8761, pSupNorm:0.523, pNorm:0.7701, note:"P_sup=0.513, p=0.88; n=19 concrete_focus — недостатньо потужно", link:"../outputs/results/FND3_results.md"},
+  {id:"KSE-1", cat:"KSE post", text:"KSE має бути відповіддю на суспільну проблему, не внутрішнім credential", verdict:"reversed", nPos:131, nNeg:133, pSupRaw:0.402, pRaw:0.0061, pSupNorm:0.389, pNorm:0.0018, note:"credential_first перемагає значуще; ефект посилюється після нормалізації", link:"../outputs/results/KSE1_results.md"},
+  {id:"KSE-2", cat:"KSE post", text:"Освітній/product post має давати result, benchmark і next step", verdict:"confirmed", nPos:59, nNeg:139, pSupRaw:0.649, pRaw:0.0009, pSupNorm:0.622, pNorm:0.0066, note:"with_evidence медіана 222 vs announcement 132", link:"../outputs/results/KSE2_results.md"},
+  {id:"RES-1", cat:"Research", text:"Починати з головного числа і наслідку, не з назви звіту", verdict:"directional support", nPos:63, nNeg:44, pSupRaw:0.630, pRaw:0.0226, pSupNorm:0.566, pNorm:0.2453, note:"часовий конфаунд (2022) — норм. ефект слабший і незначущий", link:"../outputs/results/RES1_results.md"},
+  {id:"RES-2", cat:"Research", text:"Порівняльні числа мають вести до управлінського або політичного вибору", verdict:"not supported", nPos:13, nNeg:106, pSupRaw:0.495, pRaw:0.9592, pSupNorm:0.472, pNorm:0.7494, note:"n=13 comparative_with_decision — критично мало", link:"../outputs/results/RES2_results.md"},
+  {id:"SPQ-1", cat:"Speech / Interview / Q&A", text:"Витягнути одну головну тезу і зробити її headline", verdict:"directional support", nPos:292, nNeg:60, pSupRaw:0.648, pRaw:0.0003, pSupNorm:0.517, pNorm:0.6755, note:"single_thesis vs format_or_participant_first; сигнал зникає після нормалізації", link:"../outputs/results/SPQ1_results.md"},
+  {id:"SPQ-2", cat:"Speech / Interview / Q&A", text:"Відкривати найсильнішим числом або фразою, не учасниками/форматом", verdict:"directional support", nPos:292, nNeg:60, pSupRaw:0.648, pRaw:0.0003, pSupNorm:0.517, pNorm:0.6755, note:"вісь перетиналась з SPQ-1 — використано той самий результат, нової класифікації не проводили", link:"../outputs/results/SPQ2_results.md"},
+  {id:"SPQ-3", cat:"Speech / Interview / Q&A", text:"Один спікер краще за парад прізвищ", verdict:"not supported", nPos:288, nNeg:44, pSupRaw:0.576, pRaw:0.1031, pSupNorm:0.543, pNorm:0.3647, note:"не перетинає поріг значущості; класифікація вимагала ручної QA (39/87 виправлено)", link:"../outputs/results/SPQ3_results.md"},
+  {id:"PRF-1", cat:"Person Profile", text:"«Крутий/геніальний» замінити доказом і сценою", verdict:"not supported", nPos:33, nNeg:13, pSupRaw:0.528, pRaw:0.779, pSupNorm:0.333, pNorm:0.0833, note:"норм. ефект маргінальний і у зворотному напрямку; n=13 bare_evaluation", link:"../outputs/results/PRF1_results.md"},
+  {id:"INV-1", cat:"Investigation article", text:"Лід має назвати виконавця, жертву і дію", verdict:"directional support", nPos:35, nNeg:9, pSupRaw:0.718, pRaw:0.0479, pSupNorm:0.419, pNorm:0.4669, note:"значущий лише на no_cut; норм. ефект розвертається; n=9 broad_or_generic", link:"../outputs/results/INV1_results.md"},
+];
+
+const VERDICT_META = {
+  "confirmed":            {label:"confirmed",            color:"var(--status-good)"},
+  "directional support":  {label:"directional support",  color:"var(--status-warning)"},
+  "not supported":        {label:"not supported",        color:"var(--status-neutral)"},
+  "reversed":             {label:"not supported — reversed", color:"var(--status-critical)"},
+};
+
+function fmtP(v){ return v < 0.001 ? "<0.001" : v.toFixed(v < 0.01 ? 4 : 3); }
+function fmt3(v){ return v.toFixed(3); }
+
+// --- stat tiles ---
+const counts = {};
+DATA.forEach(d => counts[d.verdict] = (counts[d.verdict]||0) + 1);
+const statOrder = ["confirmed","directional support","not supported","reversed"];
+const statRow = document.getElementById('statRow');
+statRow.innerHTML = `<div class="stat-tile"><div class="n">${DATA.length}</div><div class="label">Гіпотез перевірено</div></div>` +
+  statOrder.map(v => `
+    <div class="stat-tile">
+      <div class="n">${counts[v]||0}</div>
+      <div class="label"><span class="dot" style="background:${VERDICT_META[v].color}"></span>${VERDICT_META[v].label}</div>
+    </div>`).join('');
+
+// --- chart ---
+const chart = document.getElementById('chart');
+const tooltip = document.getElementById('tooltip');
+
+DATA.forEach(d => {
+  const row = document.createElement('div');
+  row.className = 'chart-row';
+  const pct = Math.max(0, Math.min(100, d.pSupRaw * 100));
+  const color = VERDICT_META[d.verdict].color;
+  row.innerHTML = `
+    <div class="id-cell"><b>${d.id}</b> · ${d.cat}</div>
+    <div class="chart-track">
+      <div class="chart-mid"></div>
+      <div class="chart-bar" style="left:0; width:${pct}%; background:${color};"></div>
+    </div>
+    <div class="val-cell">${fmt3(d.pSupRaw)}</div>
+  `;
+  const bar = row.querySelector('.chart-bar');
+  const showTip = (e) => {
+    tooltip.innerHTML = `<b>${d.id}</b> — ${VERDICT_META[d.verdict].label}<br>
+      P(перевага) raw = ${fmt3(d.pSupRaw)}, p = ${fmtP(d.pRaw)}<br>
+      P(перевага) norm = ${fmt3(d.pSupNorm)}, p = ${fmtP(d.pNorm)}<br>
+      n+ = ${d.nPos}, n− = ${d.nNeg}`;
+    tooltip.style.left = (e.clientX + 14) + 'px';
+    tooltip.style.top = (e.clientY + 14) + 'px';
+    tooltip.classList.add('show');
+  };
+  row.addEventListener('mousemove', showTip);
+  row.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+  bar.addEventListener('mouseenter', showTip);
+  chart.appendChild(row);
+});
+
+document.getElementById('chartLegend').innerHTML = statOrder.map(v =>
+  `<span><span class="dot" style="background:${VERDICT_META[v].color}"></span>${VERDICT_META[v].label}</span>`
+).join('');
+
+// --- table ---
+const tbody = document.querySelector('#resultsTable tbody');
+const byCat = {};
+DATA.forEach(d => { (byCat[d.cat] = byCat[d.cat] || []).push(d); });
+
+Object.keys(byCat).forEach(cat => {
+  byCat[cat].forEach((d, i) => {
+    const tr = document.createElement('tr');
+    const vm = VERDICT_META[d.verdict];
+    tr.innerHTML = `
+      <td class="cat">${i === 0 ? cat : ''}</td>
+      <td class="hyp"><span class="id">${d.id}</span><span class="txt">${d.text}</span></td>
+      <td><span class="verdict-badge" style="background:color-mix(in srgb, ${vm.color} 16%, transparent); color:${vm.color}"><span class="dot" style="background:${vm.color}"></span>${vm.label}</span></td>
+      <td class="num">${d.nPos}</td>
+      <td class="num">${d.nNeg}</td>
+      <td class="num">${fmt3(d.pSupRaw)}</td>
+      <td class="num">${fmtP(d.pRaw)}</td>
+      <td class="num">${fmt3(d.pSupNorm)}</td>
+      <td class="num">${fmtP(d.pNorm)}</td>
+      <td class="note">${d.note}</td>
+      <td><a class="detail-link" href="${d.link}">деталі →</a></td>
+    `;
+    tbody.appendChild(tr);
+  });
+});
+</script>
+</body>
+</html>

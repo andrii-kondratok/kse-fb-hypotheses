@@ -1,0 +1,4 @@
+"cut","n_stake_first","n_name_first","rank_sum_stake","U_stake_first","U_name_first","P_superiority","p_value"
+"no_cut","178","30","19282","3350","1990","0.6274","0.02576"
+"top5_removed","172","29","18054","3176","1812","0.6368","0.01859"
+"top10_removed","162","27","15966","2762","1612","0.6316","0.02889"

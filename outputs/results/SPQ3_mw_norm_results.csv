@@ -1,0 +1,4 @@
+"cut","n_single","n_multiple","rank_sum_single","U_single","U_multiple","P_superiority","p_value"
+"no_cut","288","44","48490","6874","5798","0.5425","0.3647"
+"top5_removed","276","42","44578","6352","5240","0.548","0.317"
+"top10_removed","261","40","39934","5743","4697","0.5501","0.308"

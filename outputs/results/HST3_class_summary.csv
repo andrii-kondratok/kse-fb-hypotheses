@@ -1,0 +1,4 @@
+"classification","n","median_likes","IQR_likes","median_norm","IQR_norm"
+"single_arc",222,656,2236,0.241,0.815
+"anthology",20,470,1232,0.632,0.979
+"no_arc",69,255,433,0.16,0.701

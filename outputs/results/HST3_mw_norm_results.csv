@@ -1,0 +1,4 @@
+"cut","n_single_arc","n_anthology","rank_sum_single_arc","U_single_arc","U_anthology","P_superiority","p_value"
+"no_cut","222","20","26615","1862","2578","0.4194","0.2332"
+"top5_removed","213","20","24476","1685","2575","0.3955","0.123"
+"top10_removed","200","19","21548","1448","2352","0.3811","0.08716"
