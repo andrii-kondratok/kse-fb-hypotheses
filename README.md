@@ -4,7 +4,7 @@
 (2020–2025, 3 941 пост) на кількість лайків? 17 гіпотез про перше речення, лід, вибір
 слів і фокус — перевірені статистично, а не на око.
 
-**[Відкрити дашборд з результатами →](https://<username>.github.io/<repo>/)**
+**[Відкрити дашборд з результатами →](https://andrii-kondratok.github.io/kse-fb-hypotheses/)**
 
 ## Що тут
 
@@ -38,7 +38,7 @@
 | not supported | 8 |
 | not supported — reversed | 1 |
 
-Деталі й числа — на [дашборді](https://<username>.github.io/<repo>/) або в [KSE_hypotheses_results.xlsx](KSE_hypotheses_results.xlsx).
+Деталі й числа — на [дашборді](https://andrii-kondratok.github.io/kse-fb-hypotheses/) або в [KSE_hypotheses_results.xlsx](KSE_hypotheses_results.xlsx).
 
 ## Обмеження
 
